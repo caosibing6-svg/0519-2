@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>知识库管理 - LegendAI 管理后台</title>
+  <style>
+
+    /* =============================
+       全局变量 & Reset — 浅紫主题 v3
+    ============================= */
+    :root {
+      --brand-blue: #4169E1;
+      --brand-purple: #8A2BE2;
+      --brand-gradient: linear-gradient(135deg, #4169E1 0%, #6A4FD8 50%, #8A2BE2 100%);
+      --brand-gradient-soft: linear-gradient(135deg, rgba(65,105,225,0.06) 0%, rgba(138,43,226,0.06) 100%);
+      /* 浅紫主题 */
+      --nav-bg: #FFFFFF;
+      --nav-text: #1A1D2E;
+      --nav-text-secondary: #6B7280;
+      --nav-hover: #F0EDFB;
+      --nav-active: #EDE8FA;
+      --nav-width: 240px;
+      --nav-collapsed-width: 64px;
+      --header-height: 56px;
+      --bg-main: #F5F2FF;
+      --bg-main-subtle: linear-gradient(160deg, #F0F4FF 0%, #FAF8FF 40%, #F5F0FF 100%);
+      --bg-card: #FFFFFF;
+      --bg-card-purple: rgba(245,240,255,0.6);
+      --text-primary: #1A1D2E;
+      --text-secondary: #6B7280;
+      --text-muted: #9CA3AF;
+      --border-color: #E5E0F0;
+      --success: #10B981;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+      --info: #4169E1;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 2px 12px rgba(106,79,216,0.06);
+      --shadow-lg: 0 8px 32px rgba(106,79,216,0.12);
+      --transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      color: var(--text-primary);
+      font-size: 14px;
+      overflow: hidden;
+      height: 100vh;
+      background: var(--bg-main);
+    }
+
+    /* =============================
+       开屏首页（Splash Screen）— 浅色版
+    ============================= */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(160deg, #F0F4FF 0%, #FAF8FF 40%, #F5F0FF 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      overflow: hidden;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    #splash-screen.hide {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    /* 浅色科技感背景 */
+    .splash-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(65,105,225,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(65,105,225,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .splash-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+    }
+    .splash-glow-1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(65,105,225,0.15) 0%, transparent 70%);
+      top: -200px; left: -150px;
+      animation: glowPulse 5s ease-in-out infinite alternate;
+    }
+    .splash-glow-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(138,43,226,0.12) 0%, transparent 70%);
+      bottom: -150px; right: -100px;
+      animation: glowPulse 5s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes glowPulse {
+      from { transform: scale(1); opacity: 0.6; }
+      to   { transform: scale(1.15); opacity: 1; }
+    }
+
+    .splash-lines {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .splash-line {
+      position: absolute;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(65,105,225,0.2), transparent);
+      animation: lineFlow 4s linear infinite;
+      opacity: 0;
+    }
+    @keyframes lineFlow {
+      0%   { transform: translateX(-100%); opacity: 0; }
+      10%  { opacity: 0.5; }
+      90%  { opacity: 0.5; }
+      100% { transform: translateX(100vw); opacity: 0; }
+    }
+
+    .splash-particles {
+      position: absolute;
+      inset: 0;
+    }
+    .particle {
+      position: absolute;
+      width: 3px; height: 3px;
+      background: var(--brand-blue);
+      border-radius: 50%;
+      animation: particleFloat linear infinite;
+      opacity: 0.4;
+    }
+    @keyframes particleFloat {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.4; }
+      90% { opacity: 0.4; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    .splash-logo-wrap {
+      position: relative;
+      z-index: 2;
+      animation: logoAppear 1s ease-out 0.3s both;
+    }
+    @keyframes logoAppear {
+      from { opacity: 0; transform: scale(0.6) translateY(30px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .splash-hexagon {
+      width: 100px;
+      height: 100px;
+      position: relative;
+      margin: 0 auto 28px;
+    }
+    .splash-hexagon svg { width: 100%; height: 100%; }
+
+    .splash-title {
+      font-size: 40px;
+      font-weight: 800;
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 3px;
+      text-align: center;
+      margin-bottom: 14px;
+      animation: fadeUp 0.8s ease 0.6s both;
+    }
+
+    .splash-subtitle {
+      font-size: 16px;
+      color: var(--text-secondary);
+      text-align: center;
+      letter-spacing: 4px;
+      margin-bottom: 48px;
+      animation: fadeUp 0.8s ease 0.8s both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .splash-btn {
+      position: relative;
+      z-index: 2;
+      padding: 14px 52px;
+      background: var(--brand-gradient);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 4px 24px rgba(65,105,225,0.35);
+      transition: var(--transition);
+      animation: fadeUp 0.8s ease 1s both;
+      overflow: hidden;
+    }
+    .splash-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .splash-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(65,105,225,0.45);
+    }
+    .splash-btn:hover::before { opacity: 1; }
+    .splash-btn:active { transform: translateY(0); }
+
+    .splash-footer {
+      position: absolute;
+      bottom: 32px;
+      color: var(--text-muted);
+      font-size: 12px;
+      letter-spacing: 2px;
+      animation: fadeUp 0.8s ease 1.2s both;
+    }
+
+    /* =============================
+       登录页面
+    ============================= */
+    #login-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(160deg, #F0F4FF 0%, #FAF8FF 40%, #F5F0FF 100%);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9998;
+      overflow: hidden;
+    }
+    #login-screen.show { display: flex; }
+
+    .login-card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 48px rgba(65,105,225,0.12);
+      padding: 48px 40px;
+      width: 400px;
+      position: relative;
+      z-index: 2;
+      animation: cardAppear 0.5s ease both;
+    }
+    @keyframes cardAppear {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .login-logo {
+      width: 56px; height: 56px;
+      margin: 0 auto 20px;
+    }
+    .login-logo svg { width: 100%; height: 100%; }
+
+    .login-title {
+      font-size: 22px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .login-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .login-form .form-group { margin-bottom: 18px; }
+    .login-form .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .login-form .input-field {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #FAF8FF;
+      transition: var(--transition);
+      outline: none;
+      color: var(--text-primary);
+    }
+    .login-form .input-field:focus {
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 0 3px rgba(65,105,225,0.1);
+      background: #fff;
+    }
+
+    .login-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      font-size: 13px;
+    }
+    .login-remember {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .login-remember input[type="checkbox"] { accent-color: var(--brand-blue); }
+    .login-forgot {
+      color: var(--brand-blue);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .login-forgot:hover { text-decoration: underline; }
+
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--brand-gradient);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      letter-spacing: 1px;
+    }
+    .login-btn:hover {
+      box-shadow: 0 4px 20px rgba(65,105,225,0.4);
+      transform: translateY(-1px);
+    }
+
+    .login-error {
+      color: var(--danger);
+      font-size: 13px;
+      text-align: center;
+      margin-top: 12px;
+      min-height: 20px;
+    }
+
+    .login-bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+    .login-bg-circle.c1 {
+      width: 300px; height: 300px;
+      background: rgba(65,105,225,0.08);
+      top: -80px; left: -60px;
+    }
+    .login-bg-circle.c2 {
+      width: 250px; height: 250px;
+      background: rgba(138,43,226,0.06);
+      bottom: -60px; right: -40px;
+    }
+
+    /* =============================
+       主管理界面
+    ============================= */
+    #admin-app {
+      display: none;
+      height: 100vh;
+      overflow: hidden;
+    }
+    #admin-app.show { display: flex; }
+
+    /* ---- 左侧导航（浅色版） ---- */
+    .sidebar {
+      width: var(--nav-width);
+      background: var(--nav-bg);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      transition: width 0.3s cubic-bezier(0.4,0,0.2,1);
+      overflow: hidden;
+      position: relative;
+      z-index: 100;
+      border-right: 1px solid #E5E0F0;
+      box-shadow: 2px 0 16px rgba(106,79,216,0.05);
+    }
+    .sidebar.collapsed { width: var(--nav-collapsed-width); }
+
+    .nav-header {
+      height: var(--header-height);
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--border-color);
+      flex-shrink: 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+    .nav-logo-icon svg { width: 32px; height: 32px; flex-shrink: 0; }
+    .nav-logo-text {
+      font-size: 17px;
+      font-weight: 700;
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      white-space: nowrap;
+      transition: opacity 0.2s, width 0.3s;
+    }
+    .sidebar.collapsed .nav-logo-text { opacity: 0; width: 0; overflow: hidden; }
+
+    .sidebar-toggle {
+      position: absolute;
+      right: -12px;
+      top: 60px;
+      width: 24px; height: 24px;
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      transition: var(--transition);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .sidebar-toggle:hover { background: var(--brand-gradient-soft); }
+    .sidebar-toggle svg {
+      width: 12px; height: 12px;
+      stroke: var(--text-secondary);
+      transition: transform 0.3s;
+    }
+    .sidebar.collapsed .sidebar-toggle svg { transform: rotate(180deg); }
+
+    .nav-menu {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 8px 0;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(0,0,0,0.08) transparent;
+    }
+    .nav-menu::-webkit-scrollbar { width: 4px; }
+    .nav-menu::-webkit-scrollbar-track { background: transparent; }
+    .nav-menu::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 4px; }
+
+    .nav-item { position: relative; }
+
+    .nav-item-header {
+      display: flex;
+      align-items: center;
+      padding: 10px 16px;
+      cursor: pointer;
+      border-radius: 8px;
+      margin: 2px 8px;
+      color: var(--nav-text-secondary);
+      transition: var(--transition);
+      white-space: nowrap;
+      overflow: hidden;
+      user-select: none;
+      font-weight: 500;
+    }
+    .nav-item-header:hover {
+      background: var(--nav-hover);
+      color: var(--nav-text);
+    }
+    .nav-item-header.active {
+      background: var(--brand-gradient);
+      color: #fff;
+      box-shadow: 0 2px 12px rgba(65,105,225,0.25);
+    }
+    .nav-item-header.parent-active {
+      color: var(--brand-blue);
+    }
+
+    .nav-icon {
+      width: 32px; height: 32px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-icon svg { width: 18px; height: 18px; }
+
+    .nav-label {
+      flex: 1;
+      font-size: 13.5px;
+      font-weight: 500;
+      margin-left: 2px;
+      transition: opacity 0.2s;
+    }
+    .sidebar.collapsed .nav-label { opacity: 0; }
+
+    .nav-arrow {
+      width: 16px; height: 16px;
+      transition: transform 0.3s;
+      flex-shrink: 0;
+      stroke: var(--text-muted);
+    }
+    .nav-arrow.open { transform: rotate(90deg); stroke: var(--brand-blue); }
+    .sidebar.collapsed .nav-arrow { opacity: 0; }
+
+    .nav-sub {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    .nav-sub.open { max-height: 600px; }
+    .sidebar.collapsed .nav-sub { display: none; }
+
+    .nav-sub-item {
+      display: flex;
+      align-items: center;
+      padding: 8px 16px 8px 52px;
+      margin: 1px 8px;
+      border-radius: 6px;
+      color: var(--nav-text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+      overflow: hidden;
+      font-size: 13px;
+    }
+    .nav-sub-item:hover {
+      background: var(--nav-hover);
+      color: var(--nav-text);
+    }
+    .nav-sub-item.active {
+      background: var(--nav-active);
+      color: var(--brand-blue);
+      font-weight: 600;
+    }
+    .nav-sub-item::before {
+      content: '';
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      margin-right: 8px;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .nav-sub-item.active::before { background: var(--brand-blue); }
+
+    .sidebar.collapsed .nav-item-header:hover::after {
+      content: attr(data-label);
+      position: absolute;
+      left: 64px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(30,32,48,0.95);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 200;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* 导航底部用户信息 */
+    .nav-footer {
+      border-top: 1px solid var(--border-color);
+      padding: 12px 16px;
+      flex-shrink: 0;
+    }
+    .nav-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-user-avatar {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: var(--brand-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .nav-user-info { overflow: hidden; white-space: nowrap; }
+    .nav-user-name { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+    .nav-user-role { font-size: 11px; color: var(--text-muted); }
+    .sidebar.collapsed .nav-user-info { opacity: 0; width: 0; overflow: hidden; }
+
+    /* ---- 右侧主区域 ---- */
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--bg-main);
+    }
+
+    .top-header {
+      height: var(--header-height);
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #E5E0F0;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 16px;
+      flex-shrink: 0;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.03);
+    }
+
+    .breadcrumb {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .breadcrumb-sep { color: var(--text-muted); }
+    .breadcrumb-current { color: var(--text-primary); font-weight: 500; }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+
+    .header-btn {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: var(--transition);
+      position: relative;
+    }
+    .header-btn:hover {
+      background: var(--brand-gradient-soft);
+      border-color: rgba(65,105,225,0.25);
+      color: var(--brand-blue);
+    }
+    .header-btn svg { width: 18px; height: 18px; }
+    .badge {
+      position: absolute;
+      top: 4px; right: 4px;
+      width: 8px; height: 8px;
+      background: var(--danger);
+      border-radius: 50%;
+      border: 2px solid var(--bg-card);
+    }
+
+    .header-avatar {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: var(--brand-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .content-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(106,79,216,0.12) transparent;
+    }
+    .content-area::-webkit-scrollbar { width: 6px; }
+    .content-area::-webkit-scrollbar-track { background: transparent; }
+    .content-area::-webkit-scrollbar-thumb { background: rgba(106,79,216,0.15); border-radius: 4px; }
+
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+
+    /* =============================
+       通用组件
+    ============================= */
+    .page-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .page-title-icon {
+      width: 32px; height: 32px;
+      background: var(--brand-gradient);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .page-title-icon svg { width: 18px; height: 18px; stroke: #fff; }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid #E5E0F0;
+      margin-bottom: 16px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .section-more {
+      font-size: 13px;
+      color: var(--brand-blue);
+      cursor: pointer;
+    }
+    .section-more:hover { text-decoration: underline; }
+
+    /* 按钮 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+    .btn:hover { border-color: rgba(65,105,225,0.3); }
+    .btn-primary {
+      background: var(--brand-gradient);
+      color: #fff;
+      border: none;
+    }
+    .btn-primary:hover { box-shadow: 0 4px 16px rgba(65,105,225,0.35); }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border-color);
+    }
+    .btn-ghost:hover { background: var(--brand-gradient-soft); }
+
+    .btn svg { width: 16px; height: 16px; }
+
+    /* 输入框 */
+    .input-field {
+      padding: 8px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      background: #FAF8FF;
+      outline: none;
+      color: var(--text-primary);
+      transition: var(--transition);
+      width: 100%;
+    }
+    .input-field:focus {
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 0 3px rgba(65,105,225,0.1);
+      background: #fff;
+    }
+
+    .form-group { margin-bottom: 16px; }
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background: #FAF8FF;
+      flex: 1;
+      max-width: 320px;
+      transition: var(--transition);
+    }
+    .search-wrap:focus-within {
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 0 3px rgba(65,105,225,0.1);
+      background: #fff;
+    }
+    .search-wrap svg { width: 16px; height: 16px; stroke: var(--text-muted); flex-shrink: 0; }
+    .search-wrap input {
+      border: none; outline: none; background: transparent;
+      font-size: 13px; color: var(--text-primary); width: 100%;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 0;
+    }
+    .tab-btn {
+      padding: 10px 18px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      transition: var(--transition);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+    }
+    .tab-btn:hover { color: var(--brand-blue); }
+    .tab-btn.active {
+      color: var(--brand-blue);
+      border-bottom-color: var(--brand-blue);
+      font-weight: 600;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    thead { background: #F8F5FF; }
+    th {
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #FAF8FF; }
+
+    /* Tags */
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .tag-success { background: #ECFDF5; color: #059669; }
+    .tag-warning { background: #FFFBEB; color: #D97706; }
+    .tag-danger  { background: #FEF2F2; color: #DC2626; }
+    .tag-info     { background: #EFF6FF; color: #2563EB; }
+    .tag-purple   { background: #F5F3FF; color: #7C3AED; }
+
+    /* Progress bar */
+    .progress-wrap {
+      height: 6px;
+      background: #F3F4F6;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .progress-bar {
+      height: 100%;
+      border-radius: 3px;
+      background: var(--brand-gradient);
+      transition: width 0.5s ease;
+    }
+
+    /* Upload zone */
+    .upload-zone {
+      border: 2px dashed var(--border-color);
+      border-radius: var(--radius);
+      padding: 48px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      background: #FAF8FF;
+    }
+    .upload-zone:hover {
+      border-color: var(--brand-blue);
+      background: var(--brand-gradient-soft);
+    }
+    .upload-zone svg {
+      width: 48px; height: 48px;
+      stroke: var(--brand-blue);
+      margin-bottom: 12px;
+      opacity: 0.5;
+    }
+    .upload-zone p { font-size: 14px; color: var(--text-primary); margin-bottom: 6px; }
+    .upload-zone span { font-size: 12px; color: var(--text-muted); }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      backdrop-filter: blur(4px);
+    }
+    .modal-overlay.show { display: flex; }
+    .modal {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 28px;
+      width: 500px;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      animation: modalIn 0.25s ease;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .modal-title { font-size: 17px; font-weight: 700; color: var(--text-primary); }
+    .modal-close {
+      width: 28px; height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+    .modal-close:hover { background: #F3F4F6; color: var(--text-primary); }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 20000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+      font-size: 13px;
+      color: var(--text-primary);
+      animation: toastIn 0.3s ease;
+      border-left: 4px solid var(--success);
+    }
+    .toast-icon svg { width: 18px; height: 18px; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(30px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Placeholder */
+    .placeholder-section {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+    }
+    .placeholder-section svg {
+      width: 64px; height: 64px;
+      stroke: var(--border-color);
+      margin-bottom: 16px;
+    }
+    .placeholder-section h3 { font-size: 16px; color: var(--text-secondary); margin-bottom: 8px; }
+    .placeholder-section p { font-size: 13px; margin-bottom: 8px; }
+
+    /* Three-col grid */
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    /* =============================
+       首页（品牌展示型 v3）
+    ============================= */
+    .home-hero {
+      position: relative;
+      border-radius: 20px;
+      padding: 56px 48px;
+      margin-bottom: 28px;
+      overflow: hidden;
+      background: linear-gradient(160deg, #F0F4FF 0%, #FAF8FF 40%, #F5F0FF 100%);
+      border: 1px solid #E5E0F0;
+    }
+    .home-hero-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+    .home-hero-glow.g1 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(65,105,225,0.12) 0%, transparent 70%);
+      top: -80px; right: -40px;
+    }
+    .home-hero-glow.g2 {
+      width: 250px; height: 250px;
+      background: radial-gradient(circle, rgba(138,43,226,0.10) 0%, transparent 70%);
+      bottom: -60px; left: 20%;
+    }
+    .home-hero-content { position: relative; z-index: 2; display: flex; align-items: center; gap: 48px; }
+    .home-hero-text { flex: 1; }
+    .home-hero-icon {
+      width: 120px; height: 120px; flex-shrink: 0;
+      position: relative;
+    }
+    .home-hero-icon svg { width: 100%; height: 100%; filter: drop-shadow(0 8px 24px rgba(106,79,216,0.25)); }
+    .home-hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: 20px;
+      background: rgba(65,105,225,0.08); color: var(--brand-blue);
+      font-size: 12px; font-weight: 600; margin-bottom: 18px;
+      border: 1px solid rgba(65,105,225,0.12);
+    }
+    .home-hero-badge svg { width: 14px; height: 14px; }
+    .home-hero h2 {
+      font-size: 30px; font-weight: 800; color: var(--text-primary);
+      margin-bottom: 12px; line-height: 1.3;
+    }
+    .home-hero h2 span { background: var(--brand-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .home-hero p {
+      font-size: 15px; color: var(--text-secondary); line-height: 1.7;
+      margin-bottom: 0; max-width: 520px;
+    }
+
+    /* 特性卡片网格 */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .feature-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      border: 1px solid #E5E0F0;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--brand-gradient);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .feature-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(106,79,216,0.12);
+      border-color: rgba(106,79,216,0.2);
+    }
+    .feature-card:hover::before { opacity: 1; }
+    .feature-card-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+    }
+    .feature-card-icon svg { width: 24px; height: 24px; }
+    .feature-card-title { font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
+    .feature-card-desc { font-size: 12.5px; color: var(--text-secondary); line-height: 1.6; }
+
+    /* 技术栈标签 */
+    .tech-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .tech-tag {
+      padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 500;
+      border: 1px solid #E5E0F0; color: var(--text-secondary); background: #FAF8FF;
+      transition: var(--transition);
+    }
+    .tech-tag:hover { border-color: rgba(106,79,216,0.3); color: var(--brand-blue); background: rgba(65,105,225,0.04); }
+
+    /* 空状态占位 */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+    .empty-state svg {
+      width: 48px; height: 48px;
+      stroke: #D4CCF0;
+      margin-bottom: 12px;
+    }
+    .empty-state p { font-size: 14px; color: var(--text-secondary); }
+    .empty-state span { font-size: 12px; }
+
+    /* 图表占位（首页） */
+    .chart-placeholder {
+      height: 180px;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding: 16px 0 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .chart-bar {
+      flex: 1;
+      border-radius: 4px 4px 0 0;
+      transition: height 0.5s ease;
+      position: relative;
+    }
+    .chart-bar:hover { opacity: 0.8; }
+    .chart-bar .bar-tooltip {
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .chart-bar:hover .bar-tooltip { opacity: 1; }
+
+    /* 活动列表（首页） */
+    .activity-list { list-style: none; }
+    .activity-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .activity-item:last-child { border-bottom: none; }
+    .activity-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+    .activity-text { font-size: 13px; color: var(--text-primary); margin-bottom: 2px; }
+    .activity-time { font-size: 11px; color: var(--text-muted); }
+
+    /* 插件卡片网格 */
+    .plugin-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .plugin-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .plugin-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(65,105,225,0.12);
+      border-color: rgba(65,105,225,0.3);
+    }
+    .plugin-card-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .plugin-card-icon svg { width: 22px; height: 22px; }
+    .plugin-card-title { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+    .plugin-card-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+    .plugin-card-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      margin-top: 8px;
+    }
+
+    /* 流程编排画布 */
+    .flow-canvas {
+      background: #FAF8FF;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      min-height: 360px;
+      position: relative;
+      overflow: auto;
+      padding: 24px;
+    }
+    .flow-node {
+      background: #fff;
+      border: 2px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow);
+      position: relative;
+      margin: 8px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .flow-node:hover { border-color: var(--brand-blue); }
+    .flow-node-start { border-color: var(--success); }
+    .flow-node-end   { border-color: var(--danger); }
+    .flow-node svg { width: 16px; height: 16px; }
+    /* 流程箭头 */
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0;
+      color: var(--text-muted);
+    }
+    .flow-arrow svg { width: 20px; height: 20px; }
+    .flow-toolbar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .metrics-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+    .metric-card { background: var(--bg-card); border-radius: var(--radius-sm); padding: 16px; box-shadow: var(--shadow); border: 1px solid var(--border-color); }
+    .metric-card-label { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+    .metric-card-value { font-size: 22px; font-weight: 700; color: var(--text-primary); }
+    .quick-action-card {
+      background: var(--bg-card); border-radius: var(--radius-sm); padding: 16px;
+      box-shadow: var(--shadow); border: 1px solid var(--border-color);
+      cursor: pointer; transition: var(--transition); text-align: center;
+    }
+    .quick-action-card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.08); border-color: rgba(65,105,225,0.2); }
+    .quick-action-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; }
+    .quick-action-text { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+  
+  </style>
+</head>
+<body>
+  <div id="admin-app" style="display:flex;">
+    <aside class="sidebar" id="sidebar">
+    <div class="nav-header">
+      <div class="nav-logo">
+        <div class="nav-logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="navHexGrad2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4169E1"/><stop offset="100%" stop-color="#8A2BE2"/></linearGradient></defs>
+            <polygon points="20,2 37,11 37,29 20,38 3,29 3,11" fill="url(#navHexGrad2)"/>
+            <path d="M18 11L11 21H20L14 31L29 19H19Z" fill="white" opacity="0.9"/>
+          </svg>
+        </div>
+        <span class="nav-logo-text">LegendAI</span>
+      </div>
+    </div>
+    <div class="sidebar-toggle" onclick="toggleSidebar()">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke="currentColor"><path d="M15 18l-6-6 6-6"/></svg>
+    </div>
+    <nav class="nav-menu" id="navMenu">
+      <div class="nav-item">
+        <div class="nav-item-header" data-label="知识库管理" onclick="toggleMenu(this)">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></span>
+          <span class="nav-label">知识库管理</span>
+          <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+        <div class="nav-sub">
+          <div class="nav-sub-item" data-page="kb-doc" onclick="navigate(this,'kb-doc','文档处理','知识库管理')">文档处理</div>
+          <div class="nav-sub-item" data-page="kb-status" onclick="navigate(this,'kb-status','知识库状态管理','知识库管理')">知识库状态管理</div>
+        </div>
+      </div>
+      <div class="nav-item">
+        <div class="nav-item-header" data-label="插件广场" data-page="plugin-market" onclick="navigate(this,'plugin-market','插件广场')">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span>
+          <span class="nav-label">Skills/插件广场</span>
+        </div>
+      </div>
+      <div class="nav-item">
+        <div class="nav-item-header" data-label="智能工作台" onclick="toggleMenu(this)">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+          <span class="nav-label">智能工作台</span>
+          <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+        <div class="nav-sub">
+          <div class="nav-sub-item" data-page="wb-prompt" onclick="navigate(this,'wb-prompt','Prompt设计','智能工作台')">Prompt 设计</div>
+          <div class="nav-sub-item" data-page="wb-flow" onclick="navigate(this,'wb-flow','流程编排','智能工作台')">流程编排</div>
+          <div class="nav-sub-item" data-page="wb-app" onclick="navigate(this,'wb-app','应用配置','智能工作台')">应用配置</div>
+          <div class="nav-sub-item" data-page="wb-eval" onclick="navigate(this,'wb-eval','AI效果评测','智能工作台')">AI 效果评测</div>
+        </div>
+      </div>
+      <div class="nav-item">
+        <div class="nav-item-header" data-label="场景广场" onclick="toggleMenu(this)">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></span>
+          <span class="nav-label">场景广场</span>
+          <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+        <div class="nav-sub">
+          <div class="nav-sub-item" data-page="sc-photo" onclick="navigate(this,'sc-photo','拍照识图','场景广场')">拍照识图</div>
+          <div class="nav-sub-item" data-page="sc-activity" onclick="navigate(this,'sc-activity','活动配置','场景广场')">活动配置</div>
+          <div class="nav-sub-item" data-page="sc-complaint" onclick="navigate(this,'sc-complaint','投诉建议管理','场景广场')">投诉建议管理</div>
+          <div class="nav-sub-item" data-page="sc-guide" onclick="navigate(this,'sc-guide','智能导览','场景广场')">智能导览</div>
+        </div>
+      </div>
+      <div class="nav-item">
+        <div class="nav-item-header" data-label="运营看板" onclick="toggleMenu(this)">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+          <span class="nav-label">智能体运营看板</span>
+          <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+        <div class="nav-sub">
+          <div class="nav-sub-item" data-page="op-ai" onclick="navigate(this,'op-ai','AI调用统计','运营看板')">AI 调用统计</div>
+          <div class="nav-sub-item" data-page="op-user" onclick="navigate(this,'op-user','用户统计','运营看板')">用户统计</div>
+          <div class="nav-sub-item" data-page="op-faq" onclick="navigate(this,'op-faq','高频问题统计','运营看板')">高频问题统计</div>
+        </div>
+      </div>
+      <div class="nav-item">
+        <div class="nav-item-header" data-label="平台管理" onclick="toggleMenu(this)">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+          <span class="nav-label">平台管理</span>
+          <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+        <div class="nav-sub">
+          <div class="nav-sub-item" data-page="pm-account" onclick="navigate(this,'pm-account','账号创建','平台管理')">账号创建</div>
+          <div class="nav-sub-item" data-page="pm-role" onclick="navigate(this,'pm-role','角色创建','平台管理')">角色创建</div>
+          <div class="nav-sub-item" data-page="pm-log" onclick="navigate(this,'pm-log','日志管理','平台管理')">日志管理</div>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-footer">
+      <div class="nav-user">
+        <div class="nav-user-avatar">管</div>
+        <div class="nav-user-info"><div class="nav-user-name">超级管理员</div><div class="nav-user-role">Super Admin</div></div>
+      </div>
+    </div>
+  </aside>
+    <div class="main-area">
+      <header class="top-header">
+      <div class="breadcrumb" id="breadcrumb"><span>LegendAI</span><span class="breadcrumb-sep">&#8250;</span><span>知识库管理</span><span class="breadcrumb-sep">&#8250;</span><span class="breadcrumb-current">文档处理</span></div>
+      <div class="header-actions">
+        <div style="position:relative;"><input class="input-field" placeholder="搜索功能..." style="width:200px;padding-left:34px;font-size:12px;"><svg style="position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;stroke:#9CA3AF;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+        <button class="header-btn" onclick="showToast('暂无新通知')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="badge"></span></button>
+        <div class="header-avatar">管</div>
+      </div>
+    </header>
+      <div class="content-area" id="contentArea">
+        <div class="page-view active" id="page-kb-doc">
+
+        <!-- 知识库列表视图（默认） -->
+        <div id="kb-list-view">
+          <div class="page-title"><div class="page-title-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></div>知识库管理</div>
+          <div class="toolbar">
+            <div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input class="input-field" placeholder="搜索知识库..."></div>
+            <button class="btn btn-primary" onclick="document.getElementById('createKbModal').classList.add('show')">+ 新建知识库</button>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px;">
+            <!-- 示例知识库卡片 1 -->
+            <div class="plugin-card" onclick="enterKnowledgeBase('前海政策知识库')" style="cursor:pointer;">
+              <div class="plugin-card-icon" style="background:rgba(65,105,225,0.08);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#4169E1" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+              </div>
+              <div class="plugin-card-title">前海政策知识库</div>
+              <div class="plugin-card-desc" style="margin-bottom:10px;">涵盖前海自贸区政策法规、产业扶持、人才引进等核心内容</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <span class="tag tag-info">文档 48</span>
+                <span class="tag tag-purple">QA 156</span>
+                <span class="tag tag-success">已启用</span>
+              </div>
+            </div>
+            <!-- 示例知识库卡片 2 -->
+            <div class="plugin-card" onclick="enterKnowledgeBase('展会活动知识库')" style="cursor:pointer;">
+              <div class="plugin-card-icon" style="background:rgba(138,43,226,0.06);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#8A2BE2" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <div class="plugin-card-title">展会活动知识库</div>
+              <div class="plugin-card-desc" style="margin-bottom:10px;">展馆信息、活动安排、参展指南、交通指引等实用数据</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <span class="tag tag-info">文档 23</span>
+                <span class="tag tag-purple">QA 89</span>
+                <span class="tag tag-success">已启用</span>
+              </div>
+            </div>
+            <!-- 新建知识库卡片 -->
+            <div class="plugin-card" style="border:2px dashed #E5E0F0;box-shadow:none;cursor:pointer;" onclick="document.getElementById('createKbModal').classList.add('show')">
+              <div style="text-align:center;padding:20px 0;">
+                <div style="width:48px;height:48px;background:#F5F2FF;border-radius:12px;border:1px dashed #D4CCF0;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A2BE2" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </div>
+                <p style="font-size:13px;color:var(--text-secondary);font-weight:500;">新建知识库</p>
+                <p style="font-size:11px;color:var(--text-muted);margin-top:4px;">创建一个知识库来组织和管理数据</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 知识库详情视图（点击知识库卡片后显示） -->
+        <div id="kb-detail-view" style="display:none;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+            <button class="btn btn-ghost" onclick="exitKnowledgeBase()" style="padding:6px 14px;font-size:13px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              返回知识库列表
+            </button>
+            <div style="width:1px;height:24px;background:#E5E0F0;"></div>
+            <h2 id="kb-detail-title" style="font-size:20px;font-weight:700;color:var(--text-primary);display:flex;align-items:center;gap:8px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#4169E1" stroke-width="2" style="width:22px;height:22px;"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+              知识库名称
+            </h2>
+          </div>
+
+          <!-- 知识库概览信息条 -->
+          <div class="card" style="margin-bottom:20px;padding:16px 24px;">
+            <div style="display:flex;align-items:center;gap:24px;font-size:13px;">
+              <span style="color:var(--text-secondary);">创建时间：<b style="color:var(--text-primary);">2026-05-01</b></span>
+              <span style="color:var(--text-secondary);">文档数量：<b style="color:var(--text-primary);">48</b></span>
+              <span style="color:var(--text-secondary);">QA 问答对：<b style="color:var(--text-primary);">156</b></span>
+              <span style="color:var(--text-secondary);">状态：<span class="tag tag-success">已启用</span></span>
+              <div style="flex:1;"></div>
+              <button class="btn btn-ghost" style="padding:5px 12px;font-size:12px;" onclick="showToast('知识库设置已打开')">设置</button>
+            </div>
+          </div>
+
+          <!-- 知识库内容 Tabs -->
+          <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab(this,'tab-faq')">常见问题配置</button>
+            <button class="tab-btn" onclick="switchTab(this,'tab-qa')">QA 问答对</button>
+            <button class="tab-btn" onclick="switchTab(this,'tab-upload')">本地文档上传</button>
+            <button class="tab-btn" onclick="switchTab(this,'tab-web')">网页链接上传</button>
+            <button class="tab-btn" onclick="switchTab(this,'tab-media')">图片/视频素材库</button>
+          </div>
+          <div id="tab-faq"><div class="toolbar"><div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input class="input-field" placeholder="搜索常见问题..."></div><button class="btn btn-primary" onclick="showToast('新增问题已保存')">+ 新增问题</button></div><div class="table-wrap"><table><thead><tr><th>序号</th><th>问题标题</th><th>分类</th><th>回答状态</th><th>创建时间</th><th>操作</th></tr></thead><tbody><tr><td>1</td><td>如何使用智能导览功能？</td><td><span class="tag tag-info">功能介绍</span></td><td><span class="tag tag-success">已配置</span></td><td>2026-05-18</td><td><button class="btn btn-ghost" style="padding:4px 12px;font-size:12px;">编辑</button></td></tr><tr><td>2</td><td>智能体支持哪些语言？</td><td><span class="tag tag-purple">能力说明</span></td><td><span class="tag tag-success">已配置</span></td><td>2026-05-17</td><td><button class="btn btn-ghost" style="padding:4px 12px;font-size:12px;">编辑</button></td></tr></tbody></table></div></div>
+          <div id="tab-qa" style="display:none;"><div class="toolbar"><div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input class="input-field" placeholder="搜索 QA 问答对..."></div><button class="btn btn-primary" onclick="showToast('已保存')">+ 新增 QA 对</button></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>用户问题(Q)</th><th>标准回答(A)</th><th>相似度</th><th>操作</th></tr></thead><tbody><tr><td>QA-001</td><td>前海自贸区的位置在哪里？</td><td>前海自贸区位于深圳市南山区...</td><td><span class="tag tag-success">0.96</span></td><td><button class="btn btn-ghost" style="padding:4px 12px;font-size:12px;">编辑</button></td></tr></tbody></table></div></div>
+          <div id="tab-upload" style="display:none;"><div class="upload-zone" onclick="showToast('文件选择器已打开（模拟）')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/></svg><p>拖放文件到此处，或点击上传</p><span>支持 PDF、Word、Excel、TXT，单文件最大 50MB</span></div></div>
+          <div id="tab-web" style="display:none;"><div class="card"><div class="section-title" style="margin-bottom:16px;">添加网页链接</div><div class="form-group"><label class="form-label">网页 URL</label><input class="input-field" placeholder="https://example.com/page" /></div><button class="btn btn-primary" onclick="showToast('已加入抓取队列')">开始抓取</button></div></div>
+          <div id="tab-media" style="display:none;"><div class="placeholder-section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><h3>图片/视频素材库</h3><p>管理多媒体资源</p></div></div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="createKbModal">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">新建知识库</div><span class="modal-close" onclick="document.getElementById('createKbModal').classList.remove('show')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></div>
+    <div class="form-group"><label class="form-label">知识库名称</label><input class="input-field" id="newKbName" placeholder="例如：前海政策知识库" /></div>
+    <div class="form-group"><label class="form-label">描述说明</label><textarea class="input-field" style="height:80px;resize:vertical;" placeholder="简要描述该知识库的用途和涵盖内容..."></textarea></div>
+    <div class="form-group"><label class="form-label">标签分类</label><input class="input-field" placeholder="多个标签用逗号分隔，如：政策,法规,产业" /></div>
+    <div class="modal-footer"><button class="btn btn-ghost" onclick="document.getElementById('createKbModal').classList.remove('show')">取消</button><button class="btn btn-primary" onclick="document.getElementById('createKbModal').classList.remove('show');showToast('知识库创建成功！')">确认创建</button></div>
+  </div>
+  <div class="toast-container" id="toastContainer"></div>
+  <script>
+  function showToast(msg) {
+    var c = document.getElementById('toastContainer');
+    var t = document.createElement('div');
+    t.className = 'toast toast-success';
+    t.innerHTML = '<span class="toast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span><span>' + msg + '</span>';
+    c.appendChild(t);
+    setTimeout(function() { t.style.transition = 'opacity 0.3s, transform 0.3s'; t.style.opacity = '0'; t.style.transform = 'translateX(30px)'; setTimeout(function() { t.remove(); }, 300); }, 2500);
+  }
+function switchTab(btnEl, tabId) {
+    var tabs = btnEl.closest('.tabs').querySelectorAll('.tab-btn');
+    for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+    btnEl.classList.add('active');
+    var pageView = btnEl.closest('.page-view');
+    var allBtns = pageView.querySelectorAll('.tabs .tab-btn');
+    var ids = [];
+    for (var i = 0; i < allBtns.length; i++) {
+      var m = allBtns[i].getAttribute('onclick');
+      if (m) { var r = m.match(/'([^']+)'\)/); if (r && r[1]) ids.push(r[1]); }
+    }
+    for (var i = 0; i < ids.length; i++) { var el = document.getElementById(ids[i]); if (el) el.style.display = 'none'; }
+    var t = document.getElementById(tabId);
+    if (t) t.style.display = '';
+  }
+
+  function showToast(msg) {
+    var c = document.getElementById('toastContainer');
+    var t = document.createElement('div');
+    t.className = 'toast toast-success';
+    t.innerHTML = '<span class="toast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span><span>' + msg + '</span>';
+    c.appendChild(t);
+    setTimeout(function() { t.style.transition = 'opacity 0.3s, transform 0.3s'; t.style.opacity = '0'; t.style.transform = 'translateX(30px)'; setTimeout(function() { t.remove(); }, 300); }, 2500);
+  }
+
+  /* 知识库进出切换 */
+  function enterKnowledgeBase(name) {
+    document.getElementById('kb-list-view').style.display = 'none';
+    document.getElementById('kb-detail-view').style.display = '';
+    document.getElementById('kb-detail-title').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#4169E1" stroke-width="2" style="width:22px;height:22px;"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>' + name;
+    var ca = document.getElementById('contentArea');
+    if (ca) ca.scrollTop = 0;
+  }
+  function exitKnowledgeBase() {
+    document.getElementById('kb-list-view').style.display = '';
+    document.getElementById('kb-detail-view').style.display = 'none';
+  }
+
+function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('collapsed');
+  }
+function enterKnowledgeBase(name) {
+    document.getElementById('kb-list-view').style.display = 'none';
+    document.getElementById('kb-detail-view').style.display = '';
+    document.getElementById('kb-detail-title').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#4169E1" stroke-width="2" style="width:22px;height:22px;"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>' + name;
+    var ca = document.getElementById('contentArea');
+    if (ca) ca.scrollTop = 0;
+  }
+function exitKnowledgeBase() {
+    document.getElementById('kb-list-view').style.display = '';
+    document.getElementById('kb-detail-view').style.display = 'none';
+  }
+  
+    document.addEventListener('DOMContentLoaded', function() {
+        var target = document.querySelector('[data-page="kb-doc"]');
+        if (target && target.classList.contains('nav-sub-item')) {
+            target.classList.add('active');
+            var sub = target.closest('.nav-sub');
+            if (sub) {
+                sub.classList.add('open');
+                var hdr = sub.previousElementSibling;
+                if (hdr) {
+                    hdr.classList.add('parent-active');
+                    var arrow = hdr.querySelector('.nav-arrow');
+                    if (arrow) arrow.classList.add('open');
+                }
+            }
+        } else if (target && target.classList.contains('nav-item-header')) {
+            target.classList.add('active');
+        }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>登录 - LegendAI 管理后台</title>
+  <style>
+    /* =============================
+       全局变量 & Reset — 浅紫主题 v3
+    ============================= */
+    :root {
+      --brand-blue: #4169E1;
+      --brand-purple: #8A2BE2;
+      --brand-gradient: linear-gradient(135deg, #4169E1 0%, #6A4FD8 50%, #8A2BE2 100%);
+      --brand-gradient-soft: linear-gradient(135deg, rgba(65,105,225,0.06) 0%, rgba(138,43,226,0.06) 100%);
+      /* 浅紫主题 */
+      --nav-bg: #FFFFFF;
+      --nav-text: #1A1D2E;
+      --nav-text-secondary: #6B7280;
+      --nav-hover: #F0EDFB;
+      --nav-active: #EDE8FA;
+      --nav-width: 240px;
+      --nav-collapsed-width: 64px;
+      --header-height: 56px;
+      --bg-main: #F5F2FF;
+      --bg-main-subtle: linear-gradient(160deg, #F0F4FF 0%, #FAF8FF 40%, #F5F0FF 100%);
+      --bg-card: #FFFFFF;
+      --bg-card-purple: rgba(245,240,255,0.6);
+      --text-primary: #1A1D2E;
+      --text-secondary: #6B7280;
+      --text-muted: #9CA3AF;
+      --border-color: #E5E0F0;
+      --success: #10B981;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+      --info: #4169E1;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 2px 12px rgba(106,79,216,0.06);
+      --shadow-lg: 0 8px 32px rgba(106,79,216,0.12);
+      --transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      color: var(--text-primary);
+      font-size: 14px;
+      overflow: hidden;
+      height: 100vh;
+      background: var(--bg-main);
+    }
+    
+    
+  </style>
+</head>
+<body>
+<div id="login-screen">
+  <div class="login-bg-circle c1"></div>
+  <div class="login-bg-circle c2"></div>
+  <div class="login-card">
+    <div class="login-logo">
+      <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="loginHexGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4169E1"/><stop offset="100%" stop-color="#8A2BE2"/></linearGradient></defs>
+        <polygon points="28,3 51,15.5 51,40.5 28,53 5,40.5 5,15.5" fill="url(#loginHexGrad)"/>
+        <path d="M25 15L16 29H35L21 43L43 27H29Z" fill="white" opacity="0.9"/>
+      </svg>
+    </div>
+    <div class="login-title">LegendAI 管理后台</div>
+    <div class="login-subtitle">请登录您的管理员账号</div>
+    <form class="login-form" onsubmit="doLogin(event)">
+      <div class="form-group"><label class="form-label">用户名</label><input type="text" class="input-field" id="loginUser" placeholder="请输入用户名" autocomplete="off" /></div>
+      <div class="form-group"><label class="form-label">密码</label><input type="password" class="input-field" id="loginPass" placeholder="请输入密码" /></div>
+      <div class="login-options">
+        <label class="login-remember"><input type="checkbox" id="loginRemember" /> 记住账号</label>
+        <span class="login-forgot" onclick="showToast('请联系系统管理员重置密码')">忘记密码？</span>
+      </div>
+      <button type="submit" class="login-btn">登  录</button>
+      <div class="login-error" id="loginError"></div>
+    </form>
+  </div>
+</div>
+<div class="toast-container" id="toastContainer"></div>
+<script>
+function showToast(msg) {
+    var c = document.getElementById('toastContainer');
+    var t = document.createElement('div');
+    t.className = 'toast toast-success';
+    t.innerHTML = '<span class="toast-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span><span>' + msg + '</span>';
+    c.appendChild(t);
+    setTimeout(function() { t.style.transition = 'opacity 0.3s, transform 0.3s'; t.style.opacity = '0'; t.style.transform = 'translateX(30px)'; setTimeout(function() { t.remove(); }, 300); }, 2500);
+  }
+function doLogin(e) {
+  if (e) e.preventDefault();
+  showToast('此为独立页面预览，完整流程请访问 legendai-admin-v3.html');
+}
+</script>
+</body>
+</html>

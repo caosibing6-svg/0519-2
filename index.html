@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LegendAI 管理后台 - 页面导航</title>
+  <style>
+    :root {
+      --brand-blue: #4169E1;
+      --brand-purple: #8A2BE2;
+      --brand-gradient: linear-gradient(135deg, #4169E1 0%, #6A4FD8 50%, #8A2BE2 100%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: linear-gradient(160deg, #F0F4FF 0%, #FAF8FF 40%, #F5F0FF 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    .page-title {
+      font-size: 28px;
+      font-weight: 800;
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .page-subtitle {
+      text-align: center;
+      color: #6B7280;
+      font-size: 14px;
+      margin-bottom: 36px;
+    }
+    .section { margin-bottom: 28px; }
+    .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #6B7280;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      padding-left: 4px;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .card-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      background: #fff;
+      border: 1px solid #E5E0F0;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #1A1D2E;
+      transition: all 0.25s ease;
+      box-shadow: 0 2px 8px rgba(106,79,216,0.04);
+    }
+    .card-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(106,79,216,0.1);
+      border-color: rgba(106,79,216,0.25);
+    }
+    .card-num {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      background: var(--brand-gradient);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .card-text { font-size: 14px; font-weight: 500; }
+    .card-desc { font-size: 11px; color: #9CA3AF; margin-top: 2px; }
+    .full-link {
+      display: block;
+      text-align: center;
+      margin-top: 32px;
+      padding: 14px;
+      background: var(--brand-gradient);
+      color: #fff;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: all 0.25s ease;
+    }
+    .full-link:hover {
+      box-shadow: 0 8px 28px rgba(65,105,225,0.35);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="page-title">LegendAI 管理后台</div>
+    <div class="page-subtitle">v3 页面拆分导航 &middot; 共 20 个独立页面</div>
+
+    <div class="section">
+      <div class="section-label">入口页面</div>
+      <div class="card-grid">
+        <a class="card-link" href="01-splash.html">
+          <div class="card-num">01</div>
+          <div><div class="card-text">开屏首页</div><div class="card-desc">Splash Screen</div></div>
+        </a>
+        <a class="card-link" href="02-login.html">
+          <div class="card-num">02</div>
+          <div><div class="card-text">登录页面</div><div class="card-desc">Login</div></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">管理后台</div>
+      <div class="card-grid">
+        <a class="card-link" href="03-home.html">
+          <div class="card-num">03</div>
+          <div><div class="card-text">工作台首页</div><div class="card-desc">Dashboard Home</div></div>
+        </a>
+        <a class="card-link" href="04-kb-manage.html">
+          <div class="card-num">04</div>
+          <div><div class="card-text">知识库管理</div><div class="card-desc">文档处理 / QA 配置</div></div>
+        </a>
+        <a class="card-link" href="05-kb-status.html">
+          <div class="card-num">05</div>
+          <div><div class="card-text">知识库状态管理</div><div class="card-desc">版本记录 / 对话测试</div></div>
+        </a>
+        <a class="card-link" href="06-plugin-market.html">
+          <div class="card-num">06</div>
+          <div><div class="card-text">插件广场</div><div class="card-desc">Skills / Plugin Market</div></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">智能工作台</div>
+      <div class="card-grid">
+        <a class="card-link" href="07-prompt-design.html">
+          <div class="card-num">07</div>
+          <div><div class="card-text">Prompt 设计</div><div class="card-desc">系统提示词配置</div></div>
+        </a>
+        <a class="card-link" href="08-flow-orchestration.html">
+          <div class="card-num">08</div>
+          <div><div class="card-text">流程编排</div><div class="card-desc">Agent Workflow</div></div>
+        </a>
+        <a class="card-link" href="09-app-config.html">
+          <div class="card-num">09</div>
+          <div><div class="card-text">应用配置</div><div class="card-desc">模型 / 参数设置</div></div>
+        </a>
+        <a class="card-link" href="10-ai-evaluation.html">
+          <div class="card-num">10</div>
+          <div><div class="card-text">AI 效果评测</div><div class="card-desc">Evaluation</div></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">场景广场</div>
+      <div class="card-grid">
+        <a class="card-link" href="11-photo-recognition.html">
+          <div class="card-num">11</div>
+          <div><div class="card-text">拍照识图</div><div class="card-desc">Photo Recognition</div></div>
+        </a>
+        <a class="card-link" href="12-activity-config.html">
+          <div class="card-num">12</div>
+          <div><div class="card-text">活动配置</div><div class="card-desc">Activity Config</div></div>
+        </a>
+        <a class="card-link" href="13-complaint-management.html">
+          <div class="card-num">13</div>
+          <div><div class="card-text">投诉建议管理</div><div class="card-desc">Complaints</div></div>
+        </a>
+        <a class="card-link" href="14-smart-guide.html">
+          <div class="card-num">14</div>
+          <div><div class="card-text">智能导览</div><div class="card-desc">Smart Guide</div></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">运营看板</div>
+      <div class="card-grid">
+        <a class="card-link" href="15-ai-call-stats.html">
+          <div class="card-num">15</div>
+          <div><div class="card-text">AI 调用统计</div><div class="card-desc">Call Statistics</div></div>
+        </a>
+        <a class="card-link" href="16-user-stats.html">
+          <div class="card-num">16</div>
+          <div><div class="card-text">用户统计</div><div class="card-desc">User Statistics</div></div>
+        </a>
+        <a class="card-link" href="17-high-freq-questions.html">
+          <div class="card-num">17</div>
+          <div><div class="card-text">高频问题统计</div><div class="card-desc">FAQ Analytics</div></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">平台管理</div>
+      <div class="card-grid">
+        <a class="card-link" href="18-account-management.html">
+          <div class="card-num">18</div>
+          <div><div class="card-text">账号创建</div><div class="card-desc">Account Management</div></div>
+        </a>
+        <a class="card-link" href="19-role-management.html">
+          <div class="card-num">19</div>
+          <div><div class="card-text">角色创建</div><div class="card-desc">Role Management</div></div>
+        </a>
+        <a class="card-link" href="20-log-management.html">
+          <div class="card-num">20</div>
+          <div><div class="card-text">日志管理</div><div class="card-desc">Operation Logs</div></div>
+        </a>
+      </div>
+    </div>
+
+    <a class="full-link" href="../legendai-admin-v3.html">查看完整 SPA 版本 (v3)</a>
+  </div>
+</body>
+</html>
